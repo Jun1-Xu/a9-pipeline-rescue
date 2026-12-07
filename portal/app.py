@@ -115,5 +115,9 @@ def logout():
 def healthz():
     return {"status": "ok", "host": HOST, "target": TARGET}
 
+@app.route("/health")
+def health():
+    return {"status": "ok", "host": HOST, "target": TARGET}
+
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 8080)))
